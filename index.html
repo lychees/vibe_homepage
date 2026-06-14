@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>☾ 月球站 1999 ☽ | 90年代月球博客</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="star-field" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="marquee-wrap">
+      <div class="marquee">
+        ☾ 欢迎来到月球站 1999 — 这里信号微弱，但想象力无限 · Welcome to Moon Station 1999 ☽
+      </div>
+    </div>
+    <h1 class="glitch" data-text="MOON STATION 1999">MOON STATION 1999</h1>
+    <p class="subtitle">「我们在月球背面建了一座茶馆」</p>
+    <nav class="main-nav">
+      <a href="#home">首页</a>
+      <a href="#log">航行日志</a>
+      <a href="#gallery">月面相册</a>
+      <a href="chat.html">茶绘聊天室</a>
+      <a href="#guestbook">访客留言</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar left">
+      <section class="widget">
+        <h3>宇航员状态</h3>
+        <ul class="status-list">
+          <li>🌙 月相：渐盈凸月</li>
+          <li>🛰️ 轨道高度：384,400 km</li>
+          <li>🍵 茶馆温度：21°C</li>
+          <li>📡 信号：▓▓▓▓▓░░░░░</li>
+        </ul>
+      </section>
+
+      <section class="widget">
+        <h3>访客计数器</h3>
+        <div class="counter" id="visitor-counter">0000127</div>
+        <p class="small">你是今天第 <span id="today-count">42</span> 位访客</p>
+      </section>
+
+      <section class="widget">
+        <h3>友情链接</h3>
+        <ul class="link-list">
+          <li><a href="https://web.archive.org" target="_blank">互联网档案馆</a></li>
+          <li><a href="https://neocities.org" target="_blank">Neocities</a></li>
+          <li><a href="chat.html">月面茶馆</a></li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="content" id="home">
+      <article class="post">
+        <h2>🚀 1999年6月14日 · 月球背面的第一杯茶</h2>
+        <p class="post-date">发布于 1999-06-14 09:39</p>
+        <p>
+          今天，我们终于把望远镜转向了月球的背面。那里没有地球的喧嚣，只有宁静的光。
+          我们搭建了一座小小的茶馆，墙上挂着闪烁的星星灯，桌上永远有一壶温热的茶。
+        </p>
+        <p>
+          如果你也厌倦了信息高速公路的拥挤，不妨来这里坐坐。
+          带上你的画笔，我们可以在月光的画布上一边喝茶一边涂鸦。
+        </p>
+        <p>
+          <a class="btn" href="chat.html">进入茶绘聊天室 →</a>
+        </p>
+      </article>
+
+      <article class="post" id="log">
+        <h2>📡 航行日志 #07：关于低轨道复古美学</h2>
+        <p class="post-date">发布于 1999-05-22</p>
+        <p>
+          在月球上，时间似乎回到了1999年。网页还是表格布局，字体还是像素风，
+          背景音乐还是 MIDI。但我们觉得这样很好——慢一点的网络，让人更专注于眼前的文字。
+        </p>
+        <p>
+          这里的一切都是手工搭建的：每一颗星星、每一行代码、每一杯虚拟的茶。
+          欢迎来到这个不属于任何时代的角落。
+        </p>
+      </article>
+
+      <article class="post" id="gallery">
+        <h2>🌕 月面相册</h2>
+        <p class="post-date">发布于 1999-04-01</p>
+        <div class="gallery">
+          <figure>
+            <div class="moon-crater" aria-hidden="true"></div>
+            <figcaption>陨石坑 #01</figcaption>
+          </figure>
+          <figure>
+            <div class="moon-crater crater-2" aria-hidden="true"></div>
+            <figcaption>陨石坑 #02</figcaption>
+          </figure>
+          <figure>
+            <div class="moon-crater crater-3" aria-hidden="true"></div>
+            <figcaption>陨石坑 #03</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <section class="guestbook" id="guestbook">
+        <h2>📖 访客留言簿</h2>
+        <ul class="comments" id="comments">
+          <li><strong>月兔:</strong> 茶还热着，欢迎常来。</li>
+          <li><strong>漫游者_07:</strong> 这里的星星会动！</li>
+        </ul>
+        <form id="guestbook-form" class="guest-form">
+          <label>
+            昵称：
+            <input type="text" id="gb-name" placeholder="你的名字" maxlength="16" required>
+          </label>
+          <label>
+            留言：
+            <textarea id="gb-msg" placeholder="留下一句话…" maxlength="120" required></textarea>
+          </label>
+          <button type="submit" class="btn">投递到月球</button>
+        </form>
+      </section>
+    </section>
+
+    <aside class="sidebar right">
+      <section class="widget">
+        <h3>现在播放</h3>
+        <div class="now-playing">
+          <span class="note">♫</span>
+          <span id="track-name">Moon Dreams.mid</span>
+        </div>
+        <button class="btn small" id="play-btn">播放 / 暂停</button>
+      </section>
+
+      <section class="widget">
+        <h3>网站施工中</h3>
+        <div class="construction" aria-hidden="true">
+          🚧<br>
+          <span class="blink">UNDER CONSTRUCTION</span>
+        </div>
+      </section>
+
+      <section class="widget">
+        <h3>关于站长</h3>
+        <p class="small">
+          代号：月球居民<br>
+          坐标：月球背面，宁静海以东<br>
+          爱好：喝茶、看星星、写 HTML
+        </p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 1999-2026 Moon Station 1999 · 在月球上手工编写</p>
+    <p class="small">最佳体验：1024×768 分辨率，IE 5.0 或 Netscape Navigator</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
