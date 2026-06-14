@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 月球游戏厅 · FC 多人对战室</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .fc-body .game-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .screen-panel {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      padding: 12px;
+      box-shadow: 6px 6px 0 rgba(255, 0, 170, 0.1);
+    }
+
+    #nes-canvas {
+      display: block;
+      width: 512px;
+      height: 480px;
+      image-rendering: pixelated;
+      background: #000;
+      border: 2px inset var(--border);
+    }
+
+    .room-panel {
+      width: 320px;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      padding: 16px;
+      box-shadow: 6px 6px 0 rgba(0, 240, 255, 0.1);
+    }
+
+    .room-panel h3 {
+      color: var(--gold);
+      margin-top: 0;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+    }
+
+    .room-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      max-height: 160px;
+      overflow-y: auto;
+      background: #000;
+      border: 1px solid var(--border);
+      padding: 8px;
+    }
+
+    .room-list li {
+      padding: 6px;
+      margin-bottom: 6px;
+      background: var(--panel-light);
+      cursor: pointer;
+      border-left: 3px solid var(--cyan);
+    }
+
+    .room-list li:hover,
+    .room-list li.active {
+      background: var(--cyan);
+      color: var(--bg);
+    }
+
+    .fc-form label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--cyan);
+    }
+
+    .fc-form input[type="text"] {
+      width: 100%;
+      padding: 6px;
+      background: #000;
+      border: 1px solid var(--border);
+      color: var(--green);
+      font-family: var(--font-pixel);
+      font-size: 16px;
+    }
+
+    .fc-form input[type="file"] {
+      color: var(--text);
+      font-family: var(--font-pixel);
+    }
+
+    .fc-controls {
+      margin-top: 16px;
+    }
+
+    .help-box {
+      margin-top: 16px;
+      padding: 10px;
+      background: var(--panel-light);
+      border: 1px dashed var(--border);
+      font-size: 14px;
+    }
+
+    .help-box h4 {
+      margin: 0 0 8px;
+      color: var(--gold);
+    }
+
+    .status-led {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink);
+      margin-right: 6px;
+    }
+
+    .status-led.online {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    @media (max-width: 900px) {
+      #nes-canvas {
+        width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body class="fc-body">
+  <div class="star-field" aria-hidden="true"></div>
+
+  <header class="site-header compact">
+    <h1 class="glitch" data-text="月球游戏厅">月球游戏厅</h1>
+    <p class="subtitle">FC 模拟器 · 多人同屏 · 一起打怪兽</p>
+    <nav class="main-nav">
+      <a href="index.html">← 返回月球站</a>
+      <a href="chat.html">月面茶馆</a>
+      <a href="#room">游戏房间</a>
+    </nav>
+  </header>
+
+  <main class="container" style="grid-template-columns: 1fr;">
+    <section class="game-wrap">
+      <div class="screen-panel">
+        <canvas id="nes-canvas" width="256" height="240"></canvas>
+        <div class="toolbar" style="margin-top: 12px; justify-content: center;">
+          <button class="btn" id="btn-start">开始游戏</button>
+          <button class="btn" id="btn-pause">暂停</button>
+          <button class="btn" id="btn-reset">重置</button>
+          <button class="btn" id="btn-save-state">保存存档</button>
+          <button class="btn" id="btn-load-state">读取存档</button>
+        </div>
+      </div>
+
+      <div class="room-panel" id="room">
+        <h3>🎮 游戏房间</h3>
+        <p class="small">
+          <span class="status-led" id="ws-led"></span>
+          <span id="ws-status">连接中…</span>
+        </p>
+
+        <form class="fc-form" id="room-form">
+          <label>
+            你的昵称
+            <input type="text" id="player-nick" value="玩家1" maxlength="12">
+          </label>
+          <label>
+            房间名
+            <input type="text" id="room-name" value="月球大乱斗" maxlength="16">
+          </label>
+          <label>
+            选择 ROM（.nes）
+            <input type="file" id="rom-file" accept=".nes">
+          </label>
+          <div class="fc-controls">
+            <button type="submit" class="btn">加入 / 创建房间</button>
+          </div>
+        </form>
+
+        <div class="help-box">
+          <h4>操作说明</h4>
+          <p><strong>玩家 1：</strong>↑↓←→ 移动，Z 跳跃/攻击，X 使用道具，Enter 开始，Shift 选择</p>
+          <p><strong>玩家 2：</strong>W A S D 移动，K 跳跃/攻击，L 使用道具，Tab 开始，Caps 选择</p>
+          <p>进入同一房间后，所有人加载同一个 ROM 即可同步游玩。</p>
+        </div>
+
+        <div class="help-box">
+          <h4>当前房间</h4>
+          <ul class="room-list" id="room-players">
+            <li>暂无玩家</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>☾ 月球游戏厅 · 在月球背面联机打红白机 ☽</p>
+  </footer>
+
+  <script src="https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js"></script>
+  <script src="fc.js"></script>
+</body>
+</html>

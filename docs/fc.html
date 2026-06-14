@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 月球游戏厅 · FC 多人对战室</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="star-field" aria-hidden="true"></div>
+
+  <header class="site-header compact">
+    <h1 class="glitch" data-text="月球游戏厅">月球游戏厅</h1>
+    <p class="subtitle">FC 模拟器 · 多人同屏</p>
+    <nav class="main-nav">
+      <a href="index.html">← 返回月球站</a>
+      <a href="chat.html">月面茶馆</a>
+    </nav>
+  </header>
+
+  <main class="container" style="grid-template-columns: 1fr; max-width: 800px;">
+    <section class="post" style="text-align: center; padding: 40px;">
+      <h2>🎮 需要本地服务器</h2>
+      <p>
+        FC 多人对战需要 WebSocket 实时同步，而 GitHub Pages 仅支持静态页面。
+      </p>
+      <p>
+        请在本地克隆仓库并运行：
+      </p>
+      <pre style="background: #000; padding: 16px; border: 1px solid var(--border); color: var(--green); text-align: left; overflow-x: auto;">
+git clone https://github.com/lychees/vibe_homepage.git
+cd vibe_homepage
+npm install
+npm start
+      </pre>
+      <p>
+        然后打开 <strong>http://localhost:8080/fc.html</strong>
+      </p>
+      <a class="btn" href="https://github.com/lychees/vibe_homepage">前往 GitHub 仓库 →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>☾ 月球游戏厅 · 在月球背面联机打红白机 ☽</p>
+  </footer>
+</body>
+</html>

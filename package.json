@@ -12,6 +12,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "jsnes": "^2.1.0",
     "ws": "^8.21.0"
   }
 }
