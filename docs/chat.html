@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍵 月面茶馆 · 茶绘聊天室</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="chat-body">
+  <div class="star-field" aria-hidden="true"></div>
+
+  <header class="site-header compact">
+    <h1 class="glitch" data-text="月面茶馆">月面茶馆</h1>
+    <p class="subtitle">边喝茶，边画画，边聊天</p>
+    <nav class="main-nav">
+      <a href="index.html">← 返回月球站</a>
+      <a href="#canvas">茶绘板</a>
+      <a href="#chat">聊天室</a>
+    </nav>
+  </header>
+
+  <main class="chat-container">
+    <section class="tea-room" id="canvas">
+      <div class="panel-header">
+        <h2>🎨 茶绘板</h2>
+        <span class="room-status" id="room-status">在线人数：3</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="tea-canvas" width="800" height="500"></canvas>
+        <div class="cursor-hints" id="cursor-hints"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tool-group">
+          <label>颜色</label>
+          <div class="color-palette" id="color-palette">
+            <button data-color="#39ff14" class="active" style="background:#39ff14" aria-label="荧光绿"></button>
+            <button data-color="#00f0ff" style="background:#00f0ff" aria-label="青色"></button>
+            <button data-color="#ff00aa" style="background:#ff00aa" aria-label="粉色"></button>
+            <button data-color="#ffd700" style="background:#ffd700" aria-label="金色"></button>
+            <button data-color="#ffffff" style="background:#ffffff" aria-label="白色"></button>
+            <button data-color="#1a1a2e" style="background:#1a1a2e" aria-label="夜空"></button>
+          </div>
+          <label class="true-color-label">
+            <span>真彩色</span>
+            <input type="color" id="true-color" value="#39ff14">
+          </label>
+        </div>
+
+        <div class="tool-group">
+          <label for="brush-size">笔触：<span id="size-val">4</span>px</label>
+          <input type="range" id="brush-size" min="1" max="30" value="4">
+        </div>
+
+        <div class="tool-group tools">
+          <button class="tool-btn active" data-tool="brush" title="画笔">🖌️</button>
+          <button class="tool-btn" data-tool="eraser" title="橡皮">🧼</button>
+          <button class="tool-btn" data-tool="spray" title="喷漆">🎨</button>
+          <button class="tool-btn" data-tool="fill" title="填充桶">🪣</button>
+          <button class="tool-btn" data-tool="picker" title="吸管">💧</button>
+          <button class="tool-btn" data-tool="text" title="文字">🔤</button>
+          <button class="tool-btn" data-tool="moon" title="盖月印">🌙</button>
+        </div>
+
+        <div class="tool-group shapes">
+          <button class="tool-btn" data-tool="line" title="直线">📏</button>
+          <button class="tool-btn" data-tool="rect" title="空心矩形">▭</button>
+          <button class="tool-btn" data-tool="rect-fill" title="实心矩形">▬</button>
+          <button class="tool-btn" data-tool="ellipse" title="空心椭圆">◯</button>
+          <button class="tool-btn" data-tool="ellipse-fill" title="实心椭圆">⬭</button>
+        </div>
+
+        <div class="tool-group actions">
+          <button class="btn small" id="clear-canvas">清空画板</button>
+          <button class="btn small" id="save-drawing">保存画作</button>
+          <button class="btn small" id="record-toggle">开始录制</button>
+          <button class="btn small" id="export-process">导出过程 JSON</button>
+          <button class="btn small" id="import-process">导入回放</button>
+          <input type="file" id="process-file" accept="application/json" hidden>
+          <button class="btn small" id="export-video">导出视频</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-room" id="chat">
+      <div class="panel-header">
+        <h2>💬 聊天室</h2>
+        <span class="room-status">频道：#moon-tea-room</span>
+      </div>
+
+      <div class="online-users">
+        <h4>在线茶客</h4>
+        <ul id="user-list">
+          <li>连接中…</li>
+        </ul>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg system">
+          <span>系统：欢迎来到月面茶馆。请文明喝茶，快乐涂鸦。</span>
+        </div>
+      </div>
+
+      <form class="chat-input" id="chat-form">
+        <input type="text" id="nickname" placeholder="昵称" maxlength="12" value="访客" required>
+        <input type="text" id="message" placeholder="输入消息，按回车发送…" maxlength="200" autocomplete="off" required>
+        <button type="submit" class="btn">发送</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>☾ 月面茶馆 · 你的每一笔都会被月光记住 ☽</p>
+  </footer>
+
+  <script src="chat-static.js"></script>
+</body>
+</html>
